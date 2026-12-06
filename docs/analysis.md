@@ -16,7 +16,8 @@ permalink: /analysis.html
 
 ## Introduction
 
-Every track on Spotify gets a **popularity score from 0 to 100**. That number decides which songs surface in playlists and recommendations, so it quietly shapes which music gets heard. But a score of 40 means very different things in different corners of music: it would be a hit in Iranian pop and a flop in K-pop.
+Every track on Spotify gets a **popularity score from 0 to 100**. That number decides which songs gets into playlists and recommendations, so it quietly dictates which music gets heard. This score is not relative per genre and instead based on the most popular songs at the moment, 
+so a score of 40 means very different things in different corners of music: it would be a hit in Iranian pop and a flop in K-pop.
 
 This project asks one question:
 
@@ -151,7 +152,7 @@ I believe **`tempo`** is **NMAR** (not missing at random). Spotify estimates tem
 
 ### Does missingness depend on other columns?
 
-I tested two columns with non-trivial missingness using permutation tests (2,000 shuffles each, significance level 0.05). I used the absolute difference in means for numeric columns and the total variation distance (TVD) for categorical ones.
+I tested two columns with missingness using permutation tests (2,000 shuffles each, significance level 0.05). I used the absolute difference in means for numeric columns and the total variation distance (TVD) for categorical ones.
 
 | missing column    | tested against   | statistic   |   observed | p-value   | depends (p < 0.05)   |
 |:------------------|:-----------------|:------------|-----------:|:----------|:---------------------|
@@ -320,4 +321,4 @@ The confusion matrix shows the model's trade-off on the test set: of the 251 pop
   style="max-width: 800px;"
 ></iframe>
 
-**Result:** precision is **0.732** for emerging artists and **0.571** for established artists, a difference of +0.161. The one-sided p-value is **0.996**, so I **fail to reject the null hypothesis**: there is no evidence that the model is *less* precise for emerging artists. The difference actually goes the other way. An exploratory two-sided test (not the hypothesis I set in advance) gives p = 0.007, suggesting the groups do differ, but in the reverse direction. The table shows why: the model predicts "popular" for 30% of established-artist tracks but only 18% of emerging-artist tracks, while 25% and 20% are actually popular, so it over-promises tracks from established artists. Each group has only about 540 test tracks, so I treat this as something to watch, not a settled finding.
+**Result:** precision is **0.732** for emerging artists and **0.571** for established artists, a difference of +0.161. The one-sided p-value is **0.996**, so I **fail to reject the null hypothesis**: there is no evidence that the model is *less* precise for emerging artists. The difference actually goes the other way. Another exploratory two-sided test gave a p = 0.007, suggesting the groups do differ, but in the reverse direction. The table shows why: the model predicts "popular" for 30% of established-artist tracks but only 18% of emerging-artist tracks, while 25% and 20% are actually popular, so it over-promises tracks from established artists. Each group has only about 540 test tracks, so I treat this as something to watch, not a settled finding.
